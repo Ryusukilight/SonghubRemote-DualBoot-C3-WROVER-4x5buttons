@@ -6,10 +6,17 @@ Dual-mode (**Wi-Fi WebSocket + Bluetooth HID**) karaoke remote firmware for **So
 - `ESP32-C3-Songhub-Buttons-4x5.bin` — ESP32-C3 build
 - `ESP32-Wrover-Songhub-Buttons-4x5.bin` — ESP32 WROVER / classic ESP32 build
 
-## ⚡ Flashing (Single-File BIN)
-1. Connect your board via USB and open **Google Chrome** or **Microsoft Edge**.
-2. Open your Web Flasher page (update after replacing the repo): `https://ryusukilight.github.io/<YOUR-NEW-REPO>/`
-3. Pick the matching `.bin` for your board, connect, and flash at offset **`0x0`** (or **`0x10000`** if flashing app-only over an existing bootloader/partition table).
+## ⚡ Flashing (Download BIN + ESP32 Flasher — PC & Android)
+1. Download the `.bin` for your board from this repository (`ESP32-C3-Songhub-Buttons-4x5.bin` or `ESP32-Wrover-Songhub-Buttons-4x5.bin`).
+2. Connect your board via USB (on Android, use a data-capable OTG cable/adapter; on PC, install the USB-UART/CDC driver if needed).
+3. **PC Flashing:** Open an ESP32 Flasher tool (such as ESP Flash Download Tool or `esptool`), select the downloaded `.bin`, set the offset to **`0x0`** (or **`0x10000`** if flashing app-only over an existing bootloader/partition table), and flash.
+4. **Android Flashing:** Open an Android ESP32 Flasher app (such as a USB-OTG ESP32 flasher app), load the `.bin`, set the offset to **`0x0`** (or **`0x10000`** for app-only), and flash.
+
+## 📄 Song List Converter & TSV Upload (`songs.tsv`)
+1. **Convert XLS/XLSX to `songs.tsv`:** Open the converter page (e.g., `XLS_to_TSV_for_button_type.html` or your GitHub Pages link), load your Excel file containing the **`Song List`** sheet with `NUMBER`, `TITLE`, and `ARTIST` columns, and download the sorted **`songs.tsv`**.
+2. **Connect to the Remote AP:** Power on the board in **Wi-Fi Mode**, connect your phone/PC to **`EBJRemote`** (`EBJ12345`), and open **`http://192.168.4.1`**.
+3. **Upload via Web UI:** Open **⚙ Settings → Song List OTA Update**, choose your `songs.tsv` file, and click **Upload Song List**.
+4. **Index Build:** The firmware writes `/songs.tsv` to LittleFS and builds `/songs.idx` automatically (you can also check status/reindex via Serial at `115200` baud).
 
 ## 🔌 Wiring (4×5 Keypad & I2C LCD)
 
